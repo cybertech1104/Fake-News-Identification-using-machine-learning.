@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fake News Identification Report</title><style>
+:root{
+  --navy:#142b49;--blue:#2867a5;--teal:#168b83;--ink:#203047;
+  --muted:#66768b;--line:#e1e8f0;--bg:#f3f6fa;--white:#fff;
+  --green:#18794e;--amber:#a76512;--red:#b23b45;--soft-blue:#eaf2fb;
+  --shadow:0 10px 28px rgba(26,48,76,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1400px;margin:auto;padding:24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-size:22px;font-weight:800}
+.brand h1{font-size:20px;margin:0;color:var(--navy)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:white;border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:650}
+.btn.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.hero{background:linear-gradient(115deg,#142b49,#205b83);border-radius:18px;padding:26px 28px;color:white;display:flex;justify-content:space-between;gap:20px;align-items:center;box-shadow:var(--shadow)}
+.hero h2{font-size:25px;margin:0 0 7px}
+.hero p{margin:0;color:#d9e7f5;max-width:760px}
+.hero-tag{border:1px solid #7fa3c2;border-radius:12px;padding:10px 14px;white-space:nowrap;font-size:12px;color:#e7f2fb}
+.notice{margin:16px 0;padding:12px 15px;background:#fff8e9;border:1px solid #f0dfb8;border-radius:10px;color:#76521d;font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:17px 0}
+.metric,.panel,.tab-panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.metric{padding:17px}
+.metric .label{color:var(--muted);font-size:12px}
+.metric strong{display:block;font-size:25px;color:var(--navy);margin:5px 0}
+.metric small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:16px;align-items:start}
+.sidebar{padding:14px;position:sticky;top:14px}
+.side-title{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#8290a2;font-weight:700;padding:5px 9px 10px}
+.tab{width:100%;text-align:left;background:transparent;border:0;padding:10px 11px;border-radius:9px;color:#526278;margin:2px 0;font-weight:600}
+.tab:hover{background:#f4f7fb}
+.tab.active{background:var(--soft-blue);color:#174f83}
+.content{min-width:0}
+.tab-panel{padding:22px;display:none}
+.tab-panel.active{display:block}
+.section-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:18px}
+.section-head h3{margin:0;color:var(--navy);font-size:19px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.tag{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;background:#edf2f7;color:#58697e}
+.tag.green{background:#e8f5ee;color:var(--green)}
+.tag.amber{background:#fff4df;color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.info{border:1px solid var(--line);border-radius:11px;padding:15px}
+.info h4{margin:0 0 6px;color:#28496d;font-size:14px}
+.info p{margin:0;color:var(--muted);font-size:13px}
+.list{padding-left:19px;margin:8px 0;color:#53647a}
+.list li{margin:6px 0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:13px}
+th{background:#f7f9fc;color:#63738a;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+.status{font-weight:700;font-size:11px}
+.status.ok{color:var(--green)}.status.pending{color:var(--amber)}.status.off{color:var(--red)}
+.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:12px 0 16px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:150px}
+.field label{font-size:12px;color:var(--muted);font-weight:650}
+.field input,.field select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:white;color:var(--ink);min-width:0}
+.slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.slot{border:1px solid var(--line);border-radius:10px;padding:13px}
+.slot strong{display:block;color:var(--navy);font-size:14px}
+.slot span{display:block;color:var(--muted);font-size:12px;margin:3px 0 10px}
+.slot .slot-foot{display:flex;justify-content:space-between;align-items:center}
+.slot button{background:#edf4fb;color:#1d5c91;border:0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700}
+.role-card{border:1px solid var(--line);border-radius:11px;padding:15px}
+.role-card h4{margin:0 0 5px;color:var(--navy)}
+.role-card p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.role-card ul{padding-left:18px;margin:7px 0;color:#53647a;font-size:12px}
+.progress{height:8px;border-radius:99px;background:#edf1f5;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:var(--teal);width:0}
+.guide-step{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.guide-step:last-child{border:0}
+.num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft-blue);color:#1c5b91;font-weight:800}
+.guide-step strong{color:var(--navy)}
+.guide-step p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.footer{padding:18px 4px;color:#8290a2;font-size:11px;text-align:center}
+.toast{position:fixed;bottom:20px;right:20px;background:#173b5e;color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:5}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.side-title{display:none}.tab{white-space:nowrap;width:auto}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.shell{padding:12px}.hero{padding:20px;display:block}.hero-tag{display:inline-block;margin-top:14px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:21px}.grid2,.grid3,.slot-grid{grid-template-columns:1fr}.tab-panel{padding:16px}.topbar{align-items:flex-start}.top-actions{justify-content:flex-end}}
+@media print{body{background:white}.shell{max-width:none;padding:0}.sidebar,.top-actions,.btn,.slot button{display:none!important}.layout{display:block}.tab-panel{display:block!important;box-shadow:none;break-inside:avoid}.hero{print-color-adjust:exact}.metrics{grid-template-columns:repeat(4,1fr)}}
+.sidebar{max-height:calc(100vh - 28px);overflow:auto}.tab-panel p,.tab-panel li{font-size:14px}.info{margin:0}
+.calc{margin-top:20px}
+@media(max-width:900px){.sidebar{max-height:none}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10151d;--ink:#e2e8f0;--muted:#a3b1c4;--line:#2d3848;--navy:#cfe0f5;--soft-blue:#22334a}
+.metric,.panel,.tab-panel,.pill,.btn.secondary,.field input{background:#19212d}th,.tab:hover{background:#222c3a}
+.list,.tab,th,.info h4{color:var(--muted)}.tab.active{color:#cfe0f5}.logo{background:#2867a5;color:#fff}.notice{background:#33290f;color:#f0d9a0;border-color:#5a4a1e}}</style></head>
+<body><div class="shell">
+<header class="topbar"><div class="brand"><div class="logo">✓</div><div><h1>Fake News Identification</h1><p>Natural Language Processing · Machine Learning</p></div></div><div class="top-actions"><span class="pill">Detailed project report</span><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div></header>
+<section class="hero"><div><h2>Fake News Identification Portal</h2><p>Fake News Identification Through Natural Language Processing and Machine Learning Techniques. Based on the submitted project presentation.</p></div><div class="hero-tag">PROJECT REPORT</div></section>
+<div class="notice"><strong>Important:</strong> Model results are still to be measured. The system is a decision-support tool and not a definitive authority on truth.</div>
+<section class="metrics"><div class="metric"><span class="label">Candidate models</span><strong>4</strong><small>Proposed for comparison</small></div><div class="metric"><span class="label">Evaluation metrics</span><strong>4</strong><small>Accuracy, precision, recall, F1</small></div><div class="metric"><span class="label">Report sections</span><strong>20</strong><small>Select one from the menu</small></div><div class="metric"><span class="label">Model results</span><strong>Pending</strong><small>To be measured</small></div></section>
+<div class="layout"><nav class="panel sidebar" aria-label="Report sections"><div class="side-title">Explore report</div><button class="tab active" data-tab="s0">01 · Abstract</button><button class="tab" data-tab="s1">02 · Introduction</button><button class="tab" data-tab="s2">03 · Problem Statement</button><button class="tab" data-tab="s3">04 · Research Objectives</button><button class="tab" data-tab="s4">05 · Scope of the Project</button><button class="tab" data-tab="s5">06 · Literature and Conceptual Background</button><button class="tab" data-tab="s6">07 · Proposed Methodology</button><button class="tab" data-tab="s7">08 · System Architecture</button><button class="tab" data-tab="s8">09 · Implementation Technologies</button><button class="tab" data-tab="s9">10 · Model Evaluation</button><button class="tab" data-tab="s10">11 · Prototype and User Workflow</button><button class="tab" data-tab="s11">12 · Ethical Considerations</button><button class="tab" data-tab="s12">13 · Strengths of the Proposed Approach</button><button class="tab" data-tab="s13">14 · Limitations and Risks</button><button class="tab" data-tab="s14">15 · Recommended Experimental Design</button><button class="tab" data-tab="s15">16 · Expected Outcomes</button><button class="tab" data-tab="s16">17 · Future Enhancements</button><button class="tab" data-tab="s17">18 · Conclusion</button><button class="tab" data-tab="s18">19 · Suggested Results Table for the Final Report</button><button class="tab" data-tab="s19">20 · Reference to Submitted Project Material</button></nav><main class="content"><section class="tab-panel active" id="s0"><div class="section-head"><div><h3>Abstract</h3></div></div><p>The project presents an automated fake-news identification system
+that applies Natural Language Processing (NLP) and supervised machine
+learning to classify textual news content as likely real or fake. The
+proposed workflow starts with labelled news data, followed by text
+cleaning and normalization, feature extraction, model training,
+performance evaluation, and deployment through an interactive prototype.
+The presentation identifies TF–IDF and word embeddings as possible
+feature representations and proposes comparison of Logistic Regression,
+Naïve Bayes, Support Vector Machine, and Decision Tree classifiers.
+Accuracy, precision, recall, and F1-score are used to evaluate
+classification performance. The project is intended as a
+decision-support and information-verification tool rather than a
+definitive authority on truth.</p></section><section class="tab-panel" id="s1"><div class="section-head"><div><h3>Introduction</h3></div></div><p>The rapid growth of digital news platforms and social media has made
+it possible for information to reach very large audiences in a short
+time. Alongside legitimate journalism, fabricated, misleading,
+manipulated, or poorly supported stories can circulate widely. Manual
+verification is difficult when users, journalists, or moderators must
+process large volumes of text.</p><p>This project addresses the problem by treating fake-news detection as
+a supervised text-classification task. A machine-learning model is
+trained using examples whose classes are already known. The model learns
+statistical patterns in the language and structure of the training data
+and then applies those learned patterns to previously unseen
+articles.</p><p>The central idea is not that a classifier can establish objective
+truth from text alone. Rather, it can identify patterns that are
+associated with the classes represented in its training data.
+Consequently, the quality and representativeness of the dataset,
+preprocessing pipeline, features, and evaluation procedure are
+fundamental to the reliability of the system.</p></section><section class="tab-panel" id="s2"><div class="section-head"><div><h3>Problem Statement</h3></div></div><p>The project seeks to develop an automated system capable of receiving
+textual news content and producing a binary classification indicating
+whether the content is likely to be real or fake. The challenge is that
+news articles are unstructured natural-language documents and may
+contain vocabulary, writing styles, topics, entities, and formats that
+vary substantially.</p><div class="grid2"><div class="info"><h4>Core problem</h4><ul class="list">
+<li><p>Large volumes of unstructured textual information make manual
+screening difficult.</p></li>
+<li><p>Fake and legitimate articles can share vocabulary and topics,
+making simple keyword rules insufficient.</p></li>
+<li><p>Text must be transformed into numerical representations before
+conventional machine-learning algorithms can process it.</p></li>
+<li><p>A classifier must be evaluated on data that was not used to train
+it in order to estimate generalization performance.</p></li>
+</ul></div><div class="info"><h4>Project goal</h4><p>To design and demonstrate a reproducible NLP and machine-learning
+pipeline that converts labelled news text into features, trains multiple
+supervised classifiers, compares their performance, and exposes the
+resulting prediction through an interactive user interface.</p></div></div></section><section class="tab-panel" id="s3"><div class="section-head"><div><h3>Research Objectives</h3></div></div><ol class="list" type="1">
+<li><p>Collect labelled real and fake news articles from suitable
+publicly available datasets.</p></li>
+<li><p>Clean and normalize the textual data to reduce irrelevant
+variation.</p></li>
+<li><p>Transform textual documents into numerical feature
+representations suitable for machine learning.</p></li>
+<li><p>Train multiple supervised classification algorithms under
+comparable experimental conditions.</p></li>
+<li><p>Evaluate the models using accuracy, precision, recall, F1-score,
+and confusion-matrix analysis.</p></li>
+<li><p>Develop an interactive prototype through which users can submit
+news text and receive a model prediction.</p></li>
+</ol></section><section class="tab-panel" id="s4"><div class="section-head"><div><h3>Scope of the Project</h3></div></div><div class="grid2"><div class="info"><h4>Included</h4><ul class="list">
+<li><p>Binary classification of textual news into real/fake
+classes.</p></li>
+<li><p>NLP preprocessing such as tokenization, stop-word removal,
+normalization, and stemming.</p></li>
+<li><p>TF–IDF and potentially embedding-based representations.</p></li>
+<li><p>Comparison of Logistic Regression, Naïve Bayes, Support Vector
+Machine, and Decision Tree models.</p></li>
+<li><p>Performance measurement using standard classification
+metrics.</p></li>
+<li><p>A Streamlit-based demonstration interface.</p></li>
+</ul></div><div class="info"><h4>Outside the core scope</h4><ul class="list">
+<li><p>Independent fact-checking against authoritative sources.</p></li>
+<li><p>Determining the truth of claims from external evidence.</p></li>
+<li><p>Detection of every form of multimedia misinformation, such as
+deepfake video or manipulated images.</p></li>
+<li><p>Guaranteed detection of previously unseen misinformation
+strategies.</p></li>
+<li><p>Replacing professional journalists, fact-checkers, or human
+editorial judgment.</p></li>
+</ul></div></div></section><section class="tab-panel" id="s5"><div class="section-head"><div><h3>Literature and Conceptual Background</h3></div></div><div class="grid2"><div class="info"><h4>Natural Language Processing</h4><p>NLP provides techniques for converting human language into
+representations that computers can analyze. In this project,
+preprocessing reduces noise and converts articles into a form suitable
+for feature extraction. Common operations include tokenization,
+stop-word removal, normalization, and stemming.</p></div><div class="info"><h4>TF–IDF</h4><p>Term Frequency–Inverse Document Frequency represents a document using
+numerical weights for terms. A word receives greater importance when it
+is frequent in a particular document but relatively uncommon across the
+document collection. TF–IDF is particularly useful for classical text
+classification because it creates sparse numerical vectors that work
+well with linear and probabilistic classifiers.</p></div><div class="info"><h4>Word embeddings</h4><p>Word embeddings represent words or text in dense numerical vector
+spaces. Unlike simple counts, embeddings can capture aspects of semantic
+and contextual similarity. The presentation identifies embeddings as an
+alternative feature representation, although the exact embedding model
+and experimental configuration would need to be specified in the
+implementation.</p></div><div class="info"><h4>Supervised classification</h4><p>Supervised learning uses labelled examples to learn a mapping from
+input features to target classes. For this project, the target is the
+binary real/fake label.</p></div></div></section><section class="tab-panel" id="s6"><div class="section-head"><div><h3>Proposed Methodology</h3></div></div><p>The overall experimental pipeline is:</p><p>Data Acquisition → Preprocessing → Feature Extraction → Model
+Training → Evaluation → Deployment</p><div class="grid2"><div class="info"><h4>6.1 Data acquisition</h4><p>The presentation proposes using publicly available labelled fake-news
+datasets. Records may contain an article title, main text, and a
+classification label. Before training, the dataset should be inspected
+for missing values, duplicate articles, class imbalance, inconsistent
+labels, and possible leakage between training and testing data.</p></div><div class="info"><h4>6.2 Data preprocessing</h4><ul class="list">
+<li><p>Tokenization: split text into meaningful tokens.</p></li>
+<li><p>Normalization: standardize text representation, such as case
+handling and whitespace.</p></li>
+<li><p>Stop-word removal: remove common words when appropriate for the
+chosen representation.</p></li>
+<li><p>Punctuation and special-character cleaning: reduce
+non-informative symbols.</p></li>
+<li><p>Stemming: reduce related word forms to common stems where this
+improves the representation.</p></li>
+<li><p>Optional title/body combination: preserve the title as a
+potentially informative part of the article.</p></li>
+</ul><p>Preprocessing should be fitted or applied consistently so that the
+model sees training and test data through the same transformation logic
+without allowing information from the test set to influence
+training.</p></div><div class="info"><h4>6.3 Dataset splitting</h4><p>The presentation specifies training, validation, and testing subsets.
+The training set is used to learn model parameters, the validation set
+can support model and hyperparameter selection, and the final test set
+should be reserved for an unbiased final assessment. Stratified
+splitting is appropriate for a binary classification problem when
+maintaining class proportions is important.</p></div><div class="info"><h4>6.4 Feature extraction</h4><p>The principal classical feature option is TF–IDF. For a vocabulary of
+terms, the resulting document-term matrix provides the numerical input
+required by machine-learning classifiers. Embeddings can be evaluated as
+a second representation if the implementation supports them.</p></div><div class="info"><h4>6.5 Model training</h4><p>Four model families are proposed. Logistic Regression learns a linear
+decision boundary and is commonly effective for sparse text features.
+Naïve Bayes uses probabilistic assumptions and is a strong baseline for
+text. Support Vector Machine seeks a separating boundary with an
+emphasis on classification margin. Decision Trees use recursive
+feature-based splits and provide a rule-like structure, although sparse
+high-dimensional text can present challenges for tree-based
+approaches.</p></div><div class="info"><h4>6.6 Hyperparameter tuning</h4><p>The presentation states that hyperparameter tuning will be used to
+optimize performance. A rigorous implementation should define a search
+space, use only training/validation information during tuning, and keep
+the final test set untouched until the final evaluation.</p></div></div></section><section class="tab-panel" id="s7"><div class="section-head"><div><h3>System Architecture</h3></div></div><p>The conceptual framework consists of six stages: News Dataset →
+Cleaning &amp; NLP → TF–IDF/Features → ML Classifier → Prediction → User
+Interface.</p><ul class="list">
+<li><p>Input layer: labelled textual news during training; user-provided
+news text during inference.</p></li>
+<li><p>Processing layer: the same preprocessing and feature
+transformation used during model development.</p></li>
+<li><p>Classification layer: a trained machine-learning model generates
+the predicted class.</p></li>
+<li><p>Application layer: Streamlit presents the input form and
+prediction to the user.</p></li>
+</ul></section><section class="tab-panel" id="s8"><div class="section-head"><div><h3>Implementation Technologies</h3></div></div><div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Technology</th>
+<th>Role</th>
+<th>Application in Project</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python</td>
+<td>Programming</td>
+<td>Overall implementation and orchestration</td>
+</tr>
+<tr class="even">
+<td>Pandas</td>
+<td>Data manipulation</td>
+<td>Loading, cleaning, transforming, and inspecting datasets</td>
+</tr>
+<tr class="odd">
+<td>NumPy</td>
+<td>Numerical processing</td>
+<td>Numerical arrays and supporting computations</td>
+</tr>
+<tr class="even">
+<td>Scikit-learn</td>
+<td>Machine learning</td>
+<td>Feature extraction, classifiers, splitting, tuning, and
+evaluation</td>
+</tr>
+<tr class="odd">
+<td>NLTK</td>
+<td>NLP</td>
+<td>Tokenization and linguistic preprocessing</td>
+</tr>
+<tr class="even">
+<td>Streamlit</td>
+<td>Web application</td>
+<td>Interactive fake-news detection prototype</td>
+</tr>
+</tbody>
+</table></div></section><section class="tab-panel" id="s9"><div class="section-head"><div><h3>Model Evaluation</h3></div></div><div class="grid2"><div class="info"><h4>Accuracy</h4><p>Accuracy is the proportion of all predictions that are correct. It is
+useful as an overall measure but can be misleading when class
+distributions are strongly imbalanced.</p></div><div class="info"><h4>Precision</h4><p>Precision measures the proportion of predicted positive cases that
+are actually positive. In a fake-news detector, the meaning of the
+positive class must be defined explicitly before interpreting this
+metric.</p></div><div class="info"><h4>Recall</h4><p>Recall measures how many cases belonging to the positive class are
+successfully identified. It is useful when missing examples of a target
+class is particularly costly.</p></div><div class="info"><h4>F1-score</h4><p>F1-score is the harmonic mean of precision and recall, providing a
+single measure that balances the two.</p></div><div class="info"><h4>Confusion matrix</h4><p>The confusion matrix separates predictions into true positives, true
+negatives, false positives, and false negatives. For this project, it is
+especially important because the practical implications of incorrectly
+labelling a legitimate article as fake may differ from failing to flag a
+fake article.</p></div><div class="info"><h4>Recommended evaluation
+procedure</h4><ol class="list" start="7" type="1">
+<li><p>Define the positive class explicitly.</p></li>
+<li><p>Use a held-out test set that was not used for model
+selection.</p></li>
+<li><p>Report accuracy, precision, recall, and F1-score for each
+classifier.</p></li>
+<li><p>Show the confusion matrix for the final selected model.</p></li>
+<li><p>Report class distribution so that metric interpretation has
+context.</p></li>
+<li><p>Where feasible, use cross-validation on the training data for
+robust model selection.</p></li>
+</ol></div></div></section><section class="tab-panel" id="s10"><div class="section-head"><div><h3>Prototype and User Workflow</h3></div></div><p>The proposed Streamlit application provides an interactive interface
+in which a user enters or pastes news content and activates a detection
+function. The application then applies the stored preprocessing and
+feature transformation pipeline before passing the resulting
+representation to the trained classifier.</p><ol class="list" start="13" type="1">
+<li><p>User enters news text.</p></li>
+<li><p>Application validates the input.</p></li>
+<li><p>Text is normalized using the trained preprocessing
+pipeline.</p></li>
+<li><p>Text is transformed into the selected feature
+representation.</p></li>
+<li><p>The trained classifier produces a prediction.</p></li>
+<li><p>The interface displays the classification and, where supported,
+an interpretable confidence or probability measure.</p></li>
+</ol><p>Any probability-like output should be described carefully. A model
+confidence score is not the same as the probability that an article is
+objectively true or false.</p></section><section class="tab-panel" id="s11"><div class="section-head"><div><h3>Ethical Considerations</h3></div></div><div class="grid2"><div class="info"><h4>Responsible interpretation</h4><p>The presentation explicitly states that automated predictions should
+be treated as classification outputs rather than absolute proof of
+truth. This is a central limitation: the model learns associations in
+labelled data and may inherit the biases and errors present in those
+labels.</p></div><div class="info"><h4>Bias and fairness</h4><p>Training data should be sufficiently diverse across topics,
+publishers, writing styles, time periods, and other relevant dimensions.
+Otherwise, the model may learn shortcuts such as publisher-specific
+language rather than genuine indicators of misleading content.</p></div><div class="info"><h4>Transparency</h4><p>Users should be informed that the tool provides an automated
+prediction. Where feasible, the system should expose supporting
+information such as model type, evaluation metrics, known limitations,
+and the dataset used for training.</p></div><div class="info"><h4>Human oversight</h4><p>Human validation remains important, particularly for consequential
+decisions. A classifier should support verification workflows rather
+than automatically suppressing or treating content as false without
+review.</p></div></div></section><section class="tab-panel" id="s12"><div class="section-head"><div><h3>Strengths of the Proposed Approach</h3></div></div><ul class="list">
+<li><p>Clear end-to-end pipeline from data acquisition to
+deployment.</p></li>
+<li><p>Comparison of multiple established machine-learning
+classifiers.</p></li>
+<li><p>Use of standard NLP techniques suitable for text
+classification.</p></li>
+<li><p>Use of multiple evaluation metrics rather than accuracy
+alone.</p></li>
+<li><p>Practical Streamlit prototype connecting the research method to a
+usable demonstration.</p></li>
+<li><p>Explicit recognition of bias, transparency, and human
+validation.</p></li>
+</ul></section><section class="tab-panel" id="s13"><div class="section-head"><div><h3>Limitations and Risks</h3></div></div><ul class="list">
+<li><p>The presentation does not specify the exact dataset name, size,
+class distribution, date range, or label-generation procedure.</p></li>
+<li><p>No measured experimental results are included in the
+presentation, so model performance cannot be claimed from the slides
+alone.</p></li>
+<li><p>Fake-news labels may reflect dataset-specific definitions rather
+than objective truth.</p></li>
+<li><p>Language changes over time; models trained on historical data can
+degrade when misinformation strategies and news styles evolve.</p></li>
+<li><p>A text-only model cannot independently verify external facts,
+sources, images, videos, or contextual evidence.</p></li>
+<li><p>Potential dataset leakage, duplicates, or publisher-specific
+shortcuts can produce overly optimistic evaluation results if not
+controlled.</p></li>
+<li><p>Binary real/fake labels simplify a more complex spectrum that can
+include satire, opinion, incomplete reporting, outdated information, and
+selectively misleading claims.</p></li>
+</ul></section><section class="tab-panel" id="s14"><div class="section-head"><div><h3>Recommended Experimental Design</h3></div></div><p>To make the project academically stronger and reproducible, the
+following experiment structure is recommended.</p><ol class="list" start="19" type="1">
+<li><p>Document the dataset source, licence/usage conditions, number of
+articles, class balance, and relevant fields.</p></li>
+<li><p>Remove or account for duplicates before splitting the
+data.</p></li>
+<li><p>Define preprocessing as a reproducible pipeline.</p></li>
+<li><p>Compare TF–IDF configurations such as word unigrams/bigrams and
+appropriate vocabulary limits.</p></li>
+<li><p>Train Logistic Regression, Naïve Bayes, SVM, and Decision Tree
+using the same split and evaluation protocol.</p></li>
+<li><p>Tune hyperparameters using cross-validation on the training
+portion.</p></li>
+<li><p>Evaluate the selected models once on a held-out test
+set.</p></li>
+<li><p>Report a confusion matrix and per-class precision, recall, and
+F1-score.</p></li>
+<li><p>Perform error analysis by reviewing representative false
+positives and false negatives.</p></li>
+<li><p>Record software versions, random seeds, preprocessing settings,
+and hyperparameters so results can be reproduced.</p></li>
+</ol></section><section class="tab-panel" id="s15"><div class="section-head"><div><h3>Expected Outcomes</h3></div></div><p>The intended technical outcome is an ML-based text-classification
+system capable of processing a large number of news documents and
+returning a real/fake classification. The analytical outcome is a
+comparative assessment of several classification algorithms under a
+common experimental setup. The practical outcome is an interactive
+prototype that demonstrates how such a model could be integrated into
+information-verification workflows.</p><ul class="list">
+<li><p>Technical: trained classification pipeline.</p></li>
+<li><p>Analytical: quantitative comparison of candidate
+algorithms.</p></li>
+<li><p>Practical: interactive Streamlit detection prototype.</p></li>
+<li><p>Research: identification of linguistic or structural patterns
+associated with the dataset labels.</p></li>
+</ul></section><section class="tab-panel" id="s16"><div class="section-head"><div><h3>Future Enhancements</h3></div></div><ul class="list">
+<li><p>Move beyond binary labels to multiple misinformation categories
+where suitable labelled data exists.</p></li>
+<li><p>Incorporate source credibility, publication metadata, temporal
+information, and external evidence where ethically and technically
+appropriate.</p></li>
+<li><p>Evaluate transformer-based language models as a more advanced NLP
+baseline.</p></li>
+<li><p>Add explainability methods to show which textual features
+contributed to a prediction.</p></li>
+<li><p>Test robustness across different datasets and time
+periods.</p></li>
+<li><p>Add multilingual support with language-specific preprocessing and
+evaluation.</p></li>
+<li><p>Implement monitoring for model drift after deployment.</p></li>
+<li><p>Provide a human-review workflow rather than an automated
+final-verdict workflow.</p></li>
+</ul></section><section class="tab-panel" id="s17"><div class="section-head"><div><h3>Conclusion</h3></div></div><p>The project proposes a coherent application of NLP and supervised
+machine learning to the problem of automated fake-news classification.
+Its architecture follows a standard and defensible data-science
+workflow: labelled data are acquired, text is cleaned and normalized,
+numerical features are extracted, multiple classifiers are trained, and
+performance is evaluated before deployment in an interactive
+application.</p><p>The most important consideration is the distinction between
+classification and factual verification. A model can learn patterns that
+correlate with the labels in a dataset, but that does not by itself
+establish whether a new claim is factually true. For this reason, the
+strongest implementation of the proposed system should combine careful
+dataset design, leakage-resistant evaluation, transparent reporting,
+error analysis, and human validation.</p><p>Overall, the presentation provides a solid project framework. To
+convert it into a complete empirical research project, the next
+essential step is to add the concrete dataset details, implementation
+configuration, experimental results, comparative tables, confusion
+matrices, and analysis of model errors.</p></section><section class="tab-panel" id="s18"><div class="section-head"><div><h3>Suggested Results Table for the Final Report</h3></div></div><div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Accuracy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1-score</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Logistic Regression</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+</tr>
+<tr class="even">
+<td>Naïve Bayes</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+</tr>
+<tr class="odd">
+<td>Support Vector Machine</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+</tr>
+<tr class="even">
+<td>Decision Tree</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+<td>To be measured</td>
+</tr>
+</tbody>
+</table></div><div class="calc info"><h4>Metrics calculator</h4><p>Enter one model’s confusion-matrix counts from your test set, treating “fake” as the positive class.</p><div class="controls"><div class="field"><label for="tp">True positives</label><input id="tp" type="number" min="0"></div><div class="field"><label for="fp">False positives</label><input id="fp" type="number" min="0"></div><div class="field"><label for="fn">False negatives</label><input id="fn" type="number" min="0"></div><div class="field"><label for="tn">True negatives</label><input id="tn" type="number" min="0"></div><button class="btn" onclick="calc()">Calculate</button></div><p id="out" aria-live="polite">Awaiting input</p></div></section><section class="tab-panel" id="s19"><div class="section-head"><div><h3>Reference to Submitted Project Material</h3></div></div><p>This report is derived from the supplied project presentation, which
+outlines the problem statement, research objectives, methodology,
+preprocessing, feature extraction, candidate machine-learning models,
+evaluation metrics, conceptual framework, technology stack, prototype,
+ethical considerations, expected outcomes, and conclusion.</p><p><strong>Source presentation:</strong> Fake News Identification
+Through Natural Language Processing and Machine Learning Techniques.</p></section></main></div>
+<div class="footer">Fake News Identification · Detailed Project Report</div></div><script>document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.tab-panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+function calc(){const v=['tp','fp','fn','tn'].map(i=>document.getElementById(i).value),o=document.getElementById('out');const[a,b,c,d]=v.map(Number);
+if(v.includes('')||v.some(x=>x<0)||a+b+c+d===0){o.textContent='Enter all four counts (zero or more).';return}
+const f=(x,y)=>y?(100*x/y).toFixed(2)+'%':'not defined';
+o.textContent='Accuracy '+f(a+d,a+b+c+d)+' · Precision '+f(a,a+b)+' · Recall '+f(a,a+c)+' · F1-score '+f(2*a,2*a+b+c)}</script></body></html>
